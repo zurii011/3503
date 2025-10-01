@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veterinaria - Proyecto Mejorado</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .column {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 12px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #2c3e50;
+    }
+
+    input, textarea, select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 5px rgba(52,152,219,0.5);
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #3498db;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    #buscar {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .paciente {
+      background-color: #fdfdfd;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border-left: 6px solid #3498db;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .paciente img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #3498db;
+    }
+
+    .paciente-info {
+      flex: 1;
+    }
+
+    .paciente h3 {
+      margin: 0 0 5px 0;
+      color: #16a085;
+    }
+
+    .paciente p {
+      margin: 3px 0;
+      color: #555;
+    }
+
+    .paciente .prioridad {
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: white;
+      display: inline-block;
+    }
+
+    .prioridad.Urgente { background-color: #e74c3c; }
+    .prioridad.Normal { background-color: #f1c40f; }
+    .prioridad.Baja { background-color: #2ecc71; }
+
+    .paciente button {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 8px;
+      margin-right: 5px;
+      transition: 0.3s;
+    }
+
+    .paciente button.eliminar { background-color: #e74c3c; }
+    .paciente button.eliminar:hover { background-color: #c0392b; }
+    .paciente button.editar { background-color: #3498db; }
+    .paciente button.editar:hover { background-color: #2980b9; }
+
+    .contador {
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    @media(max-width: 768px) {
+      .row {
+        flex-direction: column;
+      }
+      .paciente {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .paciente img {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Administrador de Pacientes Veterinarios 🐾</h1>
+
+    <div class="contador">
+      Total: <span id="total">0</span> |
+      Urgentes: <span id="urgentes">0</span> |
+      Normales: <span id="normales">0</span> |
+      Bajas: <span id="bajas">0</span>
+    </div>
+
+    <input type="text" id="buscar" placeholder="Buscar paciente por nombre o dueño...">
+
+    <div class="row">
+      <div class="column">
+        <h2>Formulario de Pacientes</h2>
+        <form id="formulario">
+          <div>
+            <label for="nombre">Nombre de la Mascota</label>
+            <input type="text" id="nombre" required>
+          </div>
+          <div>
+            <label for="dueno">Nombre del Dueño</label>
+            <input type="text" id="dueno" required>
+          </div>
+          <div>
+            <label for="email">Email del Dueño</label>
+            <input type="email" id="email" required>
+          </div>
+          <div>
+            <label for="foto">Foto de la Mascota</label>
+            <input type="file" id="foto" accept="image/*">
+          </div>
+          <div>
+            <label for="fecha">Fecha de la Cita</label>
+            <input type="date" id="fecha" required>
+          </div>
+          <div>
+            <label for="hora">Hora de la Cita</label>
+            <input type="time" id="hora" required>
+          </div>
+          <div>
+            <label for="sintomas">Síntomas</label>
+            <textarea id="sintomas" required></textarea>
+          </div>
+          <div>
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad" required>
+              <option value="" disabled selected>Selecciona la prioridad</option>
+              <option value="Urgente">Urgente</option>
+              <option value="Normal">Normal</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+          <button type="submit">Agregar Paciente</button>
+        </form>
+      </div>
+
+      <div class="column">
+        <h2>Listado de Pacientes</h2>
+        <div id="pacientes"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const formulario = document.getElementById('formulario');
+    const pacientesDiv = document.getElementById('pacientes');
+    const buscarInput = document.getElementById('buscar');
+
+    const totalSpan = document.getElementById('total');
+    const urgentesSpan = document.getElementById('urgentes');
+    const normalesSpan = document.getElementById('normales');
+    const bajasSpan = document.getElementById('bajas');
+
+    let total=0, urgentes=0, normales=0, bajas=0;
+    let editando = null;
+
+    formulario.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value;
+      const dueno = document.getElementById('dueno').value;
+      const email = document.getElementById('email').value;
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const sintomas = document.getElementById('sintomas').value;
+      const prioridad = document.getElementById('prioridad').value;
+      const fotoInput = document.getElementById('foto');
+      let fotoURL = '';
+
+      if(fotoInput.files.length > 0){
+        const reader = new FileReader();
+        reader.onload = function(){
+          fotoURL = reader.result;
+          agregarPaciente(nombre, dueno, email, fecha, hora, sintomas, prioridad, fotoURL);
+        };
+        reader.readAsDataURL(fotoInput.files[0]);
+      } else {
+        agregarPaciente(nombre, dueno, email, fecha, hora, sintomas, prioridad, fotoURL);
+      }
+    });
+
+    function agregarPaciente(nombre, dueno, email, fecha, hora, sintomas, prioridad, foto){
+      if(editando){
+        const paciente = editando;
+        paciente.querySelector('h3').textContent = nombre;
+        paciente.querySelector('.dueño').textContent = dueno;
+        paciente.querySelector('.email').textContent = email;
+        paciente.querySelector('.fecha').textContent = fecha;
+        paciente.querySelector('.hora').textContent = hora;
+        paciente.querySelector('.sintomas').textContent = sintomas;
+        if(foto) paciente.querySelector('img').src = foto;
+
+        const spanPrioridad = paciente.querySelector('.prioridad');
+        const oldPrioridad = spanPrioridad.textContent;
+        if(oldPrioridad==='Urgente') urgentes--; 
+        else if(oldPrioridad==='Normal') normales--; 
+        else if(oldPrioridad==='Baja') bajas--;
+        spanPrioridad.textContent = prioridad;
+        spanPrioridad.className = 'prioridad '+prioridad;
+        if(prioridad==='Urgente') urgentes++;
+        else if(prioridad==='Normal') normales++;
+        else if(prioridad==='Baja') bajas++;
+
+        editando = null;
+        formulario.querySelector('button').textContent = 'Agregar Paciente';
+      } else {
+        const paciente = document.createElement('div');
+        paciente.classList.add('paciente');
+        paciente.innerHTML = `
+          <img src="${foto || 'https://via.placeholder.com/60'}" alt="Foto Mascota">
+          <div class="paciente-info">
+            <h3>${nombre}</h3>
+            <p><strong>Dueño:</strong> <span class="dueño">${dueno}</span></p>
+            <p><strong>Email:</strong> <span class="email">${email}</span></p>
+            <p><strong>Fecha:</strong> <span class="fecha">${fecha}</span></p>
+            <p><strong>Hora:</strong> <span class="hora">${hora}</span></p>
+            <p><strong>Síntomas:</strong> <span class="sintomas">${sintomas}</span></p>
+            <p><strong>Prioridad:</strong> <span class="prioridad ${prioridad}">${prioridad}</span></p>
+            <button class="editar" onclick="editarPaciente(this)">Editar</button>
+            <button class="eliminar" onclick="eliminarPaciente(this, '${prioridad}')">Eliminar</button>
+          </div>
+        `;
+        pacientesDiv.appendChild(paciente);
+        total++;
+        if(prioridad==='Urgente') urgentes++;
+        else if(prioridad==='Normal') normales++;
+        else if(prioridad==='Baja') bajas++;
+      }
+
+      actualizarContador();
+      formulario.reset();
+    }
+
+    function eliminarPaciente(button, prioridad){
+      if(confirm('¿Seguro que deseas eliminar este paciente?')){
+        button.closest('.paciente').remove();
+        total--;
+        if(prioridad==='Urgente') urgentes--;
+        else if(prioridad==='Normal') normales--;
+        else if(prioridad==='Baja') bajas--;
+        actualizarContador();
+      }
+    }
+
+    function editarPaciente(button){
+      const paciente = button.closest('.paciente');
+      document.getElementById('nombre').value = paciente.querySelector('h3').textContent;
+      document.getElementById('dueno').value = paciente.querySelector('.dueño').textContent;
+      document.getElementById('email').value = paciente.querySelector('.email').textContent;
+      document.getElementById('fecha').value = paciente.querySelector('.fecha').textContent;
+      document.getElementById('hora').value = paciente.querySelector('.hora').textContent;
+      document.getElementById('sintomas').value = paciente.querySelector('.sintomas').textContent;
+      document.getElementById('prioridad').value = paciente.querySelector('.prioridad').textContent;
+      editando = paciente;
+      formulario.querySelector('button').textContent = 'Guardar Cambios';
+    }
+
+    function actualizarContador(){
+      totalSpan.textContent = total;
+      urgentesSpan.textContent = urgentes;
+      normalesSpan.textContent = normales;
+      bajasSpan.textContent = bajas;
+    }
+
